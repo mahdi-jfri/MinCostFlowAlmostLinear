@@ -369,7 +369,9 @@ theorem stage3Fill_meets {w : ℕ} {p : Program} {f oneEdge : ℕ} {T1 : ℕ →
     subst F; sep_norm
     -- Reassemble narrowEncode I and flow arrays in two rewrites
     sep_apply (stage3_pull_enc d.I d.hv i hhi).symm
-    sep_apply (stage3_pull_flows d pFeasFlow pHFwd pHRev i hhi).symm
+    have hflows_back := (stage3_pull_flows d pFeasFlow pHFwd pHRev i hhi).symm
+    simp only [← mul_assoc] at hflows_back
+    sep_apply hflows_back
     -- Advance pAns prefix
     have hans_join :
         Assn.list pAns (stage3AnsPrefix d i) *
@@ -394,6 +396,7 @@ theorem stage3Fill_meets {w : ℕ} {p : Program} {f oneEdge : ℕ} {T1 : ℕ →
       omega
     have hmul_next : i * d.L + d.L = (i + 1) * d.L := by ring
     have hmul_lt : (i + 1) * d.L ≤ d.I.m * d.L := Nat.mul_le_mul_right d.L (by omega)
+    change wLen = (intWords (narrowLimbWidth d.I) (stage3Flow d e)).length at hwLen
     sep_step; sep_step; sep_step
   · have hfull_len : (stage3AnsList d).length ≤ 1 + d.I.m * (2 + d.L) := by
       rw [← stage3AnsPrefix_full]; exact hplen d.I.m le_rfl

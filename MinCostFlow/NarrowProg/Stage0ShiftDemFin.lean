@@ -240,6 +240,7 @@ theorem stage0ShiftDemFin_meets {w : ℕ} {p : Program} {f shiftOneDem : ℕ} {T
            (Nat.digits (2 ^ narrowLimbWidth d.I)
              (activeShiftedDemand d.I d.act j.val).natAbs).length) ++ d.lenBuf.drop i)) = F
     sep_apply hF
+    have hrepL : (List.replicate d.L 0).length = d.L := List.length_replicate
     sep_step from (⟨narrowLimbWidth d.I, edgePosRow d.I d.hv d.act d.L d.I.m i,
       edgeNegRow d.I d.hv d.act d.L d.I.m i, List.replicate d.L 0,
       d.signBuf[i]'(by omega)⟩ : ShiftOneDemData)

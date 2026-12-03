@@ -380,7 +380,8 @@ theorem stage0CheckCaps_meets {w : ℕ} {p : Program} {f oneCap : ℕ} {T1 : ℕ
       sep_norm
       sep_apply (list_narrowEncode_split I hv).symm
       sep_step
-      exact Or.inr ⟨rfl, hinf⟩
+      · wr_nlinarith
+      · exact Or.inr ⟨rfl, hinf⟩
     · have hle : (I.edge e).lower ≤ (I.edge e).upper := by
         by_contra hgt; simp [hgt] at hcond
       have hall_next : ∀ (j : ℕ) (hj : j < I.m), j < i + 1 →

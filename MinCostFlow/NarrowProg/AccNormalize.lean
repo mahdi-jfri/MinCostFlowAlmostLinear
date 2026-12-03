@@ -212,6 +212,7 @@ theorem accNormalize_meets {w : ℕ} {p : Program} {f : ℕ} (hp : p.procs[f]? =
       rw [List.drop_of_length_le le_rfl, List.append_nil]; rfl
     rw [hrun']
     sep_run
+    exact hv
 
 /-- `accNormalize` runs in `O(n + 1)` steps. -/
 theorem accNormalize_meetsO {w : ℕ} {p : Program} {f : ℕ} (hp : p.procs[f]? = some accNormalize) :

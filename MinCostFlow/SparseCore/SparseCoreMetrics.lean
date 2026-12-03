@@ -2,6 +2,7 @@ module
 
 public import MinCostFlow.SparseCore.SparseCoreBounds
 
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

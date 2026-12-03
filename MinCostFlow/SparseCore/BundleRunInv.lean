@@ -480,6 +480,7 @@ theorem bundleRunSeq_inv
       have hγc := P_b.hγ_c
       have hγl := P_b.hγ_ℓ
       have hL_nn : (0 : ℝ) ≤ L := Nat.cast_nonneg _
+      simp only [normGraph_n, normGraph_m]
       have hnm_ge : (1 : ℝ) ≤ ((st₀.bun (C, b)).graph.n + splitB : ℕ) +
           ((st₀.bun (C, b)).graph.m : ℝ) + 2 := by linarith
       have hΛ_nn : 0 ≤ (1 + Real.log (((st₀.bun (C, b)).graph.n + splitB : ℕ) +

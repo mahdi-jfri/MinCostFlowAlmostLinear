@@ -133,7 +133,7 @@ because the printed argument has a gap there. None of the changes affects Theore
 
 ## Build
 
-The build uses Lean `v4.35.0-rc3` and Mathlib `b63f6e8`. To download Mathlib's prebuilt files
+The build uses Lean `v4.35.0` and Mathlib `56a0058`. To download Mathlib's prebuilt files
 and build, run from the repository root:
 
 ```sh

@@ -3,6 +3,7 @@ module
 public import MinCostFlow.SparseCore.BundleSpannerMetricsAux
 import MinCostFlow.SparseCore.SplitSpannerBase
 import MinCostFlow.SparseCore.SparseCoreRunBounds
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

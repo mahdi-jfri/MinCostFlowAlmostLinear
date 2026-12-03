@@ -330,6 +330,7 @@ theorem stage1BuildRouting_meets {w : ℕ} {p : Program} {f : ℕ}
   · have hle : a ≤ J.n := Nat.le_of_lt hhi
     have hlen := rMix_len hr3_len (List.length_replicate (n := J.n) (a := 0)) hle
     have hb := hdbnd ⟨a, hhi⟩
+    dsimp only at hb
     have hsm_a : 2 * J.m + J.n + 2 * J.m + a = (J.m + J.m + J.n) + 2 * J.m + a := by omega
     have hd1 : dFlow[2 * J.m + a]'(by omega) = dFlow.getD (2 * J.m + a) 0 :=
       (List.getD_eq_getElem _ _ (by omega)).symm

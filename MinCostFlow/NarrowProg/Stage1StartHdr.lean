@@ -243,6 +243,8 @@ theorem stage1StartMeta_meets {w : ℕ} {p : Program} {f topIdx clogIdx blIdx : 
   have h2b : 2 ≤ 2 ^ k := two_le_pow hk
   have h2bw : 2 ^ k + 2 ^ k ≤ 2 ^ w := pow_lt_pow_w hk h2k
   have hCn_le : I.compress.n ≤ 2 * I.m := I.endpointLabels_count_le
+  have hCn_plus1_lt : I.endpointLabels.count + 1 < 2 ^ w := by
+    change I.compress.n + 1 < 2 ^ w; omega
   have hL_eq : Nat.size (maxLimbsVal k costLimbs) = costScaleBits I := by
     rw [costScaleBits, circMaxCost_eq_maxLimbsVal I k costLimbs hcol]
     intro j hj
@@ -313,7 +315,7 @@ theorem stage1StartMeta_meets {w : ℕ} {p : Program} {f topIdx clogIdx blIdx : 
   have hup_pow : upperClip I.m = 2 ^ (costPrecisionExp I.m + costClipExp I.m) := rfl
   have hth_eq : freezeThreshold I.m = 8 * upperClip I.m := rfl
   have hnr_eq : narrowCostRounds I.compress =
-      costScaleBits I + costPrecisionExp I.m + 1 + Nat.size (I.compress.n + 1) := rfl
+      costScaleBits I + costPrecisionExp I.m + 1 + Nat.size (I.endpointLabels.count + 1) := rfl
   have hpow8_lt : (2 * I.m) ^ 8 < 2 ^ w := by omega
   have h2m_lt : 2 * I.m < 2 ^ w := by omega
   have hpow2_lt : (2 * I.m) * (2 * I.m) < 2 ^ w := by

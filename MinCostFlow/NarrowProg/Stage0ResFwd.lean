@@ -442,6 +442,8 @@ theorem stage0ResFwdStep_meets {w : ℕ} {p : Program} {f fwdSub fwdEmit : ℕ}
       (((FlowReduction.shiftedGraph d.I d.hv).capacity e0 : ℤ) - d.f e0).toNat := by omega
   have hcap_dig_e0 : (Nat.digits (2 ^ k) ((FlowReduction.shiftedGraph d.I d.hv).capacity e0)).length ≤ d.L :=
     hcapDig e0
+  have hf_le_cap : (d.f e0).toNat ≤ ((d.I.edge e0).upper - (d.I.edge e0).lower).toNat := by
+    change (d.f e0).toNat ≤ (FlowReduction.shiftedGraph d.I d.hv).capacity e0; omega
   sep_step from (⟨k, d.L, (FlowReduction.shiftedGraph d.I d.hv).capacity e0, (d.f e0).toNat⟩ : ResFwdSubData)
   rw [hdiff_eq] at hcapLen ⊢
   sep_apply hspSC.symm; sep_apply hspFF.symm

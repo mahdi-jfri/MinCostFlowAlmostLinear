@@ -575,6 +575,7 @@ theorem stage0ShiftCaps_meets {w : ℕ} {p : Program} {f shiftOneCap : ℕ} {T1 
     have hcap_e := hcaps e
     have hlo_e := (hltL e).1
     have hhi_e := (hltL e).2
+    have hcur_lt : i * d.L < d.I.m * d.L := Nat.mul_lt_mul_of_pos_right hhi (by omega)
     sep_apply hF
     sep_step from (⟨narrowLimbWidth d.I, d.L, (d.I.edge e).lower, (d.I.edge e).upper,
       List.replicate d.L 0, tmpA, tmpB⟩ : ShiftOneCapData) with htmpA1 htmpB1

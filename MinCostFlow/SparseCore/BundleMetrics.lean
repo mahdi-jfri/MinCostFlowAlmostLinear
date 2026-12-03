@@ -4,6 +4,7 @@ public import MinCostFlow.SparseCore.BundleTool
 public import MinCostFlow.SparseCore.SparseCoreMetrics
 import MinCostFlow.SparseCore.SparseCoreRunBounds
 import MinCostFlow.SparseCore.CompLSFMWUWith
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

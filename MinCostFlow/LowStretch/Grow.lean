@@ -1,6 +1,7 @@
 module
 
 public import MinCostFlow.LowStretch.Stretch2
+import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Region growing finds a radius

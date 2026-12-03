@@ -348,7 +348,7 @@ lemma sparsifyGuestBody_runs_zero {w : ℕ} {p : Program} {ω : ℕ → Bool}
       · simp only [Cited.Graph.m, List.length_nil, Nat.cast_zero, pow_one]
         have hγ_nn : 0 ≤ γ_ℓ := by linarith
         have hL_nn : 0 ≤ 1 + Real.log ((J.n : ℝ) + (J.m : ℝ) + 2) := by linarith
-        positivity
+        exact mul_nonneg (mul_nonneg (mul_nonneg hK_s_nn (Nat.cast_nonneg _)) hγ_nn) hL_nn
     · refine ⟨by omega, ?_, ?_, ?_, ?_, ?_, fun j hj => by omega⟩
       · simp [hf0, Cited.Graph.encode]
       · simp [hf1]
