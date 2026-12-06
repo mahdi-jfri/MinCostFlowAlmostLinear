@@ -354,7 +354,7 @@ lemma recDepthBound_mono {D : ℕ} (hD : 1 ≤ D) :
     ∀ e₂ e₁, e₁ ≤ e₂ → recDepthBound D e₁ ≤ recDepthBound D e₂ := by
   intro e₂
   induction e₂ using Nat.strong_induction_on with
-  | h e₂ ih =>
+  | ind e₂ ih =>
     intro e₁ hle
     cases e₁ with
     | zero => simp [recDepthBound]
@@ -389,7 +389,7 @@ lemma recDepthBound_pow_le {D : ℕ} (hD : 1 ≤ D) :
       (16 * D) ^ (recDepthBound D e - 1) ≤ (16 * D - 1) ^ (recDepthBound D e - 1) * e := by
   intro e
   induction e using Nat.strong_induction_on with
-  | h e ih =>
+  | ind e ih =>
     cases e with
     | zero => simp [recDepthBound]
     | succ b =>

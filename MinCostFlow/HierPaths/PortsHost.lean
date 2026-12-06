@@ -90,7 +90,7 @@ theorem hostSize_lt {G : Graph} (hm : 1 ≤ (G.inside G.verts).length) :
     hostSize G < 2 * portCount G := by
   have hx : 1 < portCount G := by unfold portCount; omega
   have hpos := Nat.clog_pos (b := 2) (by norm_num) hx
-  have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) hx
+  have hlt := Nat.pow_pred_clog_lt_self (b := 2) hx
   unfold hostSize
   have : 2 ^ Nat.clog 2 (portCount G) = 2 * 2 ^ (Nat.clog 2 (portCount G)).pred := by
     rw [← pow_succ']

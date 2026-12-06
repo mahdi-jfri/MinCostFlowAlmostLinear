@@ -187,7 +187,7 @@ theorem exec_noRet_normal {w : ℕ} {p : Program} {ω : ℕ → Bool} :
       o = .normal := by
   intro fuel
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro s st o st' c hnr hex
       cases fuel with
       | zero => simp [exec] at hex
@@ -419,7 +419,7 @@ theorem exec_readOnly_mem_eq {w : ℕ} {p : Program} {ω : ℕ → Bool}
       st'.mem = st.mem := by
   intro fuel
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro s st o st' c hs hex
       cases fuel with
       | zero => simp [exec] at hex
@@ -591,7 +591,7 @@ theorem addCarry_exec_safe {w h b : ℕ} {p : Program} {ω : ℕ → Bool}
       (∀ a, a < hp ∨ hp + len ≤ a → st'.mem a = st.mem a) := by
   intro fuel
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro st o st' c hex
       dsimp only
       rcases exec_cond_elim hex with ⟨f, v, c1, rfl, he_cond, hcond_ex, _⟩
@@ -680,7 +680,7 @@ theorem negateCarry_exec_safe {w h b : ℕ} {p : Program} {ω : ℕ → Bool}
       (∀ a, a < hp ∨ hp + len ≤ a → st'.mem a = st.mem a) := by
   intro fuel
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro st o st' c hex
       dsimp only
       rcases exec_cond_elim hex with ⟨f, v, c1, rfl, he_cond, hcond_ex, _⟩

@@ -34,7 +34,7 @@ private theorem decompose_support (I : Circulation) (k : ℕ) :
       (∀ t ∈ terms, 0 < t.amount ∧ 0 < t.walk.length ∧ ∀ e, t.walk.count e ≤ 1) ∧
       I.cycleSum terms = f := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro f hf hcard
     by_cases hpos : ∃ e, 0 < f e
     · obtain ⟨v, p, a, hlen, hcount, ha, _, hrem, hlt⟩ := I.exists_cycle_subtraction f hf hpos

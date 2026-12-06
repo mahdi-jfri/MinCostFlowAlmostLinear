@@ -468,7 +468,7 @@ theorem coreBridgeLevelProc_meetsContract {w f : ℕ} {p : Program}
   have hE_lt : ell M < 2 ^ ell M := Nat.lt_pow_self one_lt_two
   have h2E : 2 ^ ell M < 4 * M + 4 := by
     have hpred : 2 ^ (ell M - 1) < 2 * M + 2 :=
-      Nat.pow_pred_clog_lt_self (b := 2) (by decide) (show 1 < 2 * M + 2 by omega)
+      Nat.pow_pred_clog_lt_self (b := 2) (show 1 < 2 * M + 2 by omega)
     have hpow : 2 ^ ell M = 2 * 2 ^ (ell M - 1) := by
       have : ell M = (ell M - 1) + 1 := by omega
       conv_lhs => rw [this, Nat.pow_succ']

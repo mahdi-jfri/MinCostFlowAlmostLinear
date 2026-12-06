@@ -71,7 +71,7 @@ private theorem pow_le_exp_of {y B : ℝ} (hy : 0 < y) (n : ℕ) (h : (n : ℝ) 
 
 private theorem clog_two_le (x : ℕ) (hx : 1 < x) :
     (Nat.clog 2 x : ℝ) ≤ 1 + 2 * Real.log x := by
-  have hlt := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) hx
+  have hlt := Nat.pow_pred_clog_lt_self 2 hx
   have hxpos : (0 : ℝ) < x := by exact_mod_cast (show 0 < x by omega)
   have hlog : ((Nat.clog 2 x).pred : ℝ) * Real.log 2 < Real.log x := by
     have h := Real.log_lt_log (by positivity) (show ((2 : ℝ) ^ (Nat.clog 2 x).pred) < x by

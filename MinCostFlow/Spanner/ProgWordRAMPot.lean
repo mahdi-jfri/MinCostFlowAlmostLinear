@@ -106,7 +106,7 @@ lemma PTriple.loop_inv {w : ℕ} {p : Program} {α : Type*} {e : Expr} {body : S
       ∃ o st' c Φ', Runs w p ω (Stmt.loop e body) st o st' c ∧ Q o st' Φ' ∧ c + Φ' ≤ rem a + Φ := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro a st Φ ω hmk hInv
       have hev := he a st Φ hInv
       by_cases h0 : condVal st = 0
@@ -300,7 +300,7 @@ lemma PTriple.loop_pot {w : ℕ} {p : Program} {α : Type*} {e : Expr} {body : S
       ∃ o st' c Φ', Runs w p ω (Stmt.loop e body) st o st' c ∧ Q o st' Φ' ∧ c + Φ' ≤ rem a + Φ := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro a st Φ ω hmk hInv
       have hev := he a st Φ hInv
       by_cases h0 : condVal st = 0

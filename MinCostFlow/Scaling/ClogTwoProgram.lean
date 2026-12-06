@@ -50,7 +50,7 @@ theorem clogTwo_meetsContract {w b : ℕ} {p : Program}
     (hp : p.HasAt b (clogTwoModule b)) (n : ℕ) :
     MeetsContract w p b (clogTwoContract w n) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     apply meetsContract_of_runs hp.head
     intro args mem pos ω hwords hpre
     obtain ⟨rfl,hs,htwo⟩ := hpre

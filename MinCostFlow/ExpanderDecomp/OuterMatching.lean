@@ -5,7 +5,7 @@ public import MinCostFlow.ExpanderDecomp.Embedding
 public import MinCostFlow.ExpanderDecomp.Rounds
 import MinCostFlow.Expander.GraphHelpers
 import MinCostFlow.ExpanderDecomp.Injection
-import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Finset.Sort
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -110,7 +110,8 @@ theorem le_commonLengthShift_iff (P k : ℕ) (xs : List ℕ) :
     · subst n
       simpa [commonLengthShift, List.forall_mem_cons] using ih
     · simpa only [commonLengthShift,List.foldr_cons,ite_eq_right hn,le_min_iff,
-        List.forall_mem_cons, ← Nat.pow_dvd_iff_le_padicValNat (by decide : 2 ≠ 1) hn,
+        List.forall_mem_cons, Nat.padicValNat_def,
+        ← Nat.pow_dvd_iff_le_multiplicity (by decide : 2 ≠ 1) hn,
         and_left_comm] using
         (and_congr_right (a := 2^k ∣ n) fun _ => ih)
 

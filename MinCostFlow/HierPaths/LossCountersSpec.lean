@@ -99,7 +99,6 @@ theorem enumerate_outputOK (st : LossState) {l : List ℕ} (hl : l.Nodup) :
   refine ⟨subset_union_left, hl.filter _, ?_⟩
   ext a
   simp [enumerate]
-  tauto
 
 theorem toFinset_memberList (j g : ℕ) : (memberList x b j g).toFinset = members x b j g := by
   ext a

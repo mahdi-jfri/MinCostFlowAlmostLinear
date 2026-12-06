@@ -665,8 +665,12 @@ theorem stepBundleTree_reembSet_eq_sup {depth : ℕ}
     · intro he
       exact ⟨.delete e, List.mem_append_left _ (List.mem_append_left _
         (List.mem_map.mpr ⟨e, (Finset.mem_sort (· ≤ ·)).mpr he, rfl⟩)), rfl⟩
-  unfold stepBundleTree_reembSet
-  exact congrArg (_ ∪ ·) hDelEq
+  ext e
+  simp only [stepBundleTree_reembSet, Finset.mem_union, Finset.mem_biUnion, List.mem_toFinset,
+    ← hDelEq, info]
+  refine or_congr_right ?_
+  simp only [List.mem_filterMap]
+  refine ⟨fun ⟨u, hu, h⟩ => ⟨u, hu, ?_⟩, fun ⟨u, hu, h⟩ => ⟨u, hu, ?_⟩⟩ <;> (cases u <;> exact h)
 
 /-- **`outDelSet` superset coverage**. -/
 theorem outDelSet_subset_sup {depth : ℕ} {C_lsst : ℝ} {ℓ₀ : ℕ → ℝ} {P : DSParams}

@@ -592,7 +592,7 @@ lemma isPathAlong_subdivAlt {G : Cited.Graph} (hV : G.IsValid) (del : List ℕ) 
       ∃ k, SubdivAltSeq G.n k P_s := by
   intro nlen
   induction nlen using Nat.strong_induction_on with
-  | h nlen ih =>
+  | ind nlen ih =>
     intro P_s u v hlen hu hv hnd hP
     rcases P_s with _ | ⟨x, rest⟩
     · simp [IsPathAlong] at hP

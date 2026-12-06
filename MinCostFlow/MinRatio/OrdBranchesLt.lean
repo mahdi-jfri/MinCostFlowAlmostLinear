@@ -126,7 +126,7 @@ theorem branchesLtK_loopWith (cfg : Alg2Config) (κ : ℝ) (extG : MGraph) (e2i 
     h _ ch branD passes lctOps le_rfl hbr hbrD
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro ch branD passes lctOps hN hbr hbrD
     dsimp only
     rw [Ordered.algorithm2_loopWith]

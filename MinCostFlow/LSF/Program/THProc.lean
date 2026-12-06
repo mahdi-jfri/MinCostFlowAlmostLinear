@@ -61,7 +61,7 @@ lemma bstIdx_fst_prop (P : ℕ → Prop) {A : ℕ → ℕ} :
     ∀ len above lo j, P above → (∀ k < len, P (A (lo + k))) → P (bstIdx above A lo len j).1 := by
   intro len
   induction len using Nat.strong_induction_on with
-  | h len ih =>
+  | ind len ih =>
     intro above lo j ha hA
     rw [bstIdx.eq_def]
     by_cases h0 : len = 0

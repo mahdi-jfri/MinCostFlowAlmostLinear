@@ -219,7 +219,7 @@ theorem concreteBCap_le_bucketCap_ceil (C Ψ : ℝ) (M N : ℕ) (hM : 1 ≤ M) :
 private lemma clog_le_log_div_add_one {n : ℕ} (hn : 1 < n) :
     (Nat.clog 2 n : ℝ) ≤ Real.log (n : ℝ) / Real.log 2 + 1 := by
   have hpow : (2 : ℝ) ^ (Nat.clog 2 n - 1) ≤ (n : ℝ) := by
-    exact_mod_cast (Nat.pow_pred_clog_lt_self Nat.one_lt_two hn).le
+    exact_mod_cast (Nat.pow_pred_clog_lt_self 2 hn).le
   have h := Real.log_le_log (by positivity : 0 < (2 : ℝ) ^ (Nat.clog 2 n - 1)) hpow
   rw [Real.log_pow] at h
   have hcl : 1 ≤ Nat.clog 2 n := Nat.clog_pos Nat.one_lt_two hn
@@ -474,7 +474,7 @@ theorem concreteThresholdScale_bounds (depth : ℕ) :
   let e := Nat.clog 2 n
   have hn : 1 < n := by dsimp [n]; omega
   have he : 0 < e := Nat.clog_pos Nat.one_lt_two hn
-  have hp := Nat.pow_pred_clog_lt_self Nat.one_lt_two hn
+  have hp := Nat.pow_pred_clog_lt_self 2 hn
   change 2 ^ (e - 1) < n at hp
   change n ≤ 2 ^ e ∧ 2 ^ e ≤ 4 * (depth + 1)
   refine ⟨Nat.le_pow_clog Nat.one_lt_two _, ?_⟩

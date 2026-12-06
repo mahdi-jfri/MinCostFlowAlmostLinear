@@ -94,6 +94,38 @@ def parC (w : ℕ) : Contract where
     ∀ a, (a < args.getD 2 0 ∨ args.getD 2 0 + 6 ≤ a) → mem' a = mem a
   cost args _ := 1000 * (args.getD 0 0 + 9)
 
+private theorem parP_post_aux (mem : ℕ → ℕ) (n m out A Lp B S : ℕ)
+    (hA : pa n = A) (hLp : pL n = Lp) (hB : pB n = B) (hS : pσ n = S) :
+    let mem' := Function.update
+      (Function.update
+        (Function.update
+          (Function.update
+            (Function.update
+              (Function.update mem out A)
+              (out + 1) Lp)
+            (out + 2) B)
+          (out + 3) S)
+        (out + 4) (512 * B * n * n))
+      (out + 5) (m / (n * n) + 1)
+    (∀ i < 6, mem' (out + i) = parVal n m i) ∧
+      ∀ a, (a < out ∨ out + 6 ≤ a) → mem' a = mem a := by
+  intro mem'
+  refine ⟨fun i hi => ?_, fun a ha => ?_⟩
+  · interval_cases i
+    · simp only [mem', Nat.add_zero, Function.update_apply, parVal, hA]
+      split_ifs <;> omega
+    · simp only [mem', Function.update_apply, parVal, hLp]
+      split_ifs <;> omega
+    · simp only [mem', Function.update_apply, parVal, hB]
+      split_ifs <;> omega
+    · simp only [mem', Function.update_apply, parVal, hS]
+      split_ifs <;> omega
+    · simp only [mem', Function.update_apply, parVal, hB, sq]
+      split_ifs <;> first | omega | ring
+    · simp only [mem', Function.update_apply, parVal, pκ, sq, ↓reduceIte]
+  · simp only [mem', Function.update_apply]
+    split_ifs <;> omega
+
 theorem parP_spec {w : ℕ} {p : Program} {b bLog : ℕ} (hp : p.HasAt b [parP bLog])
     (hlog : p.HasAt bLog [log2P]) : MeetsContract w p b (parC w) := by
   intro args mem pos ω hwords hpre
@@ -192,14 +224,8 @@ theorem parP_spec {w : ℕ} {p : Program} {b bLog : ℕ} (hp : p.HasAt b [parP b
   subst e3
   rw [hBd]
   wram_run
-  · refine ⟨fun i hi => ?_, fun a ha => ?_⟩
-    · simp only [List.getD_cons_zero, List.getD_cons_succ]
-      interval_cases i <;> simp [Function.update_apply, parVal, hA, hLp, hB, hS, pκ, sq] <;>
-        first | omega | ring
-    · simp only [List.getD_cons_zero, List.getD_cons_succ] at ha ⊢
-      simp only [Function.update_apply]
-      rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-        if_neg (by omega), if_neg (by omega)]
+  · simp only [List.getD_cons_zero, List.getD_cons_succ]
+    exact parP_post_aux mem3 n m out (v1 + 1) (v2 + 1) B (v3 + 1) hA hLp hB hS
   · simp only [log2C, List.getD_cons_zero, List.getD_cons_succ, startState, parC]
     rw [← hLC] at hcost
     wram_cost

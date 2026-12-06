@@ -2,6 +2,7 @@ module
 
 public import MinCostFlow.SparseCore.QuotientStepBound
 public import MinCostFlow.SparseCore.LSFInit
+public import Mathlib.Data.Finset.Sort
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring

@@ -168,7 +168,7 @@ theorem updateCycleLoop_ind_sel
           toolMul * loopRes.1.totalRuntime + treeMul * loopRes.1.totalTreeUpdates := by
   intro Rrep N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro st model tok sg B R lctOps hN curHeap hr0 hr1 hr2 hr3 hr11 hr12 hr14 hr15 hr16
       hrep hCaps hLay hSel hReemb hReg hDeep hIntCap hGn hLoopInv hnum hoff hBd hCapFacts
       hcapEval hcapTree hlogW hlenNN hbelow hqBelow hquotas hquotasW hBr hqOut hz hroom

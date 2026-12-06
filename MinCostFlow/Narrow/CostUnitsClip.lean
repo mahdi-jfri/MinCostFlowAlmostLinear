@@ -80,7 +80,7 @@ theorem lowerClip_lt_two_mul_pow8 (m : ℕ) (hm : 0 < m) :
       _ ≤ (2 * m) ^ 8 := Nat.pow_le_pow_left h2 8
   have hpos : 0 < Nat.clog 2 ((2 * m) ^ 8) := Nat.clog_pos (by decide) hgt1
   have hlt : 2 ^ (Nat.clog 2 ((2 * m) ^ 8) - 1) < (2 * m) ^ 8 :=
-    Nat.pow_pred_clog_lt_self (by decide) hgt1
+    Nat.pow_pred_clog_lt_self 2 hgt1
   have hpow : 2 ^ Nat.clog 2 ((2 * m) ^ 8) = 2 * 2 ^ (Nat.clog 2 ((2 * m) ^ 8) - 1) := by
     have h1 : Nat.clog 2 ((2 * m) ^ 8) = (Nat.clog 2 ((2 * m) ^ 8) - 1) + 1 := by omega
     conv_lhs => rw [h1, pow_succ]
@@ -98,7 +98,7 @@ theorem two_pow_clipExp_lt_four_mul (m : ℕ) (hm : 0 < m) :
   have hgt1 : 1 < 2 * m := by omega
   have hpos : 0 < Nat.clog 2 (2 * m) := Nat.clog_pos (by decide) hgt1
   have hlt : 2 ^ (Nat.clog 2 (2 * m) - 1) < 2 * m :=
-    Nat.pow_pred_clog_lt_self (by decide) hgt1
+    Nat.pow_pred_clog_lt_self 2 hgt1
   have hpow : 2 ^ Nat.clog 2 (2 * m) = 2 * 2 ^ (Nat.clog 2 (2 * m) - 1) := by
     have h1 : Nat.clog 2 (2 * m) = (Nat.clog 2 (2 * m) - 1) + 1 := by omega
     conv_lhs => rw [h1, pow_succ]

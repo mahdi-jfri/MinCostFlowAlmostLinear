@@ -280,7 +280,7 @@ private lemma valid_inputs_agree {inp₁ inp₂ : WitnessCoreInput}
         inp₂.prep.cJOrig (inp₂.prep.rawComps[ci]'(by rw [← hrc]; exact hci)) := by
     intro ci
     induction ci using Nat.strong_induction_on with
-    | h ci ih =>
+    | ind ci ih =>
       intro hci
       have hci2 : ci < inp₂.prep.rawComps.length := by rw [← hrc]; exact hci
       have hcsubPtr : inp₁.prep.cJSubPtr ci = inp₂.prep.cJSubPtr ci := by

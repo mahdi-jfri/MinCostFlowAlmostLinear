@@ -458,7 +458,7 @@ theorem splayLoop_credit_runs {w h L nodesBase cap : ℕ} (p : Program) (sp : Sp
             (K_ROTATE L + 40) * (t.depthOf x % 2) + 2) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
       intro x pp st t hdep hL_hdr harena hz hhp_lt h0 ht hnd hx hclean hr0 hr1 hr3 hr4 ω
       have hstride : NODE_STRIDE < 2 ^ w := by unfold NODE_STRIDE at hbase ⊢; omega
       have hx12 := ht.nodup_perm_mem hx

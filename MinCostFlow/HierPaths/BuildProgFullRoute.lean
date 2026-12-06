@@ -134,7 +134,7 @@ theorem buildFullRouteProc_meetsContract
       MeetsContract w p self (buildFullRouteContract w K route routeCost sR G X pairs Δ L n b) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro b hFuel
     refine meetsContract_of_runs hself fun args mem pos ω hWords hPre => ?_
     obtain ⟨g, x, ps, dst, h, rfl, hDstLe, hw4, hTotalSpace, hPre⟩ := hPre

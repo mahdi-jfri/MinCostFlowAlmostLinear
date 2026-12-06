@@ -40,7 +40,7 @@ lemma treeOfParent_isRootedTree {V : Finset ℕ} {r : ℕ} (hr : r ∈ V)
   have hconn_r : ∀ n u, rk u = n → u ∈ V → T.Connected u r := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro u hn hu
       by_cases hur : u = r
       · rw [hur]; exact connected_refl T r
@@ -95,7 +95,7 @@ lemma treeOfParent_parent {V : Finset ℕ} {r : ℕ} {p rk : ℕ → ℕ}
       ∃ Q, T.IsPath w r Q ∧ ∀ x ∈ Q, x.2 = true := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro w hn hw
       by_cases hwr : w = r
       · subst hwr
@@ -180,7 +180,7 @@ lemma bstDepth_le_log : ∀ n (L : List ℕ) (u : ℕ), L.length = n → u ∈ L
     bstDepth L u ≤ Nat.log 2 L.length := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro L u hn hu
     rcases Nat.eq_zero_or_pos L.length with h0 | hpos
     · rw [List.length_eq_zero_iff.mp h0] at hu; simp at hu
@@ -247,7 +247,7 @@ lemma bstParentWith_spec : ∀ n (above : ℕ) (L : List ℕ) (u : ℕ) (hu : u 
           bstDepth L (bstParentWith above L u) + 1 = bstDepth L u) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro above L u hu hn hnd
     have hpos : 0 < L.length := List.length_pos_of_mem hu
     have hm : L.length / 2 < L.length := Nat.div_lt_self hpos (by decide)
@@ -582,7 +582,7 @@ private lemma thDepth_chain_le {T : MGraph} {r : ℕ} (hT : IsRootedTree T r) :
       depth (hldAuxTree T r) r u ≤ depth (hldAuxTree T r) r (chainTop T r C) + 1 + k := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro C u hC huL hdk
     have huC : u ∈ C := ((chainList_tail_mem_iff hT hC).mp huL).1
     have hut : u ≠ chainTop T r C := ((chainList_tail_mem_iff hT hC).mp huL).2
@@ -621,7 +621,7 @@ private lemma thDepth_chainTop_le {T : MGraph} {r : ℕ} (hT : IsRootedTree T r)
       depth (hldAuxTree T r) r t ≤ k * (Nat.log 2 T.V.card + 2) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro t hk htV htop
     by_cases htr : t = r
     · have h_r : depth (hldAuxTree T r) r r = 0 := by

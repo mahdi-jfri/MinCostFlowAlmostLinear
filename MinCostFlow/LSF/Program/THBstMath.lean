@@ -73,7 +73,7 @@ theorem bstIdx_spec (A : ℕ → ℕ) :
       bstDepth (bstSeg A lo len) (A (lo + j)) = (bstIdx above A lo len j).2 := by
   intro len
   induction len using Nat.strong_induction_on with
-  | h len ih =>
+  | ind len ih =>
     intro above lo j hj hinj
     have hlen0 : len ≠ 0 := by omega
     have hL : (bstSeg A lo len).length ≠ 0 := by rw [bstSeg_length]; exact hlen0
@@ -131,7 +131,7 @@ theorem bstIdx_map (g : ℕ → ℕ) (A : ℕ → ℕ) :
       (g (bstIdx above A lo len j).1, (bstIdx above A lo len j).2) := by
   intro len
   induction len using Nat.strong_induction_on with
-  | h len ih =>
+  | ind len ih =>
     intro above lo j
     rw [bstIdx.eq_def (g above) (g ∘ A) lo len j, bstIdx.eq_def above A lo len j]
     by_cases h0 : len = 0

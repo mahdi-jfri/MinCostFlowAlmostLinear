@@ -269,19 +269,20 @@ theorem le_blockValuation_iff {mem : ℕ → ℕ} {a L k : ℕ} (h : Num.Valid m
     · have hlimb : limbValuation (mem a) ≤ 4 := limbValuation_le hhead
       have he : blockValuationStep (mem a) v = padicValNat 2 (mem a) := by
         simp [blockValuationStep,limbValuation,hz]
-      have hval : padicValNat 2 (mem a) ≤ 4 := by simpa [limbValuation,hz] using hlimb
-      rw [he]
+      have hval : multiplicity 2 (mem a) ≤ 4 := by
+        simpa [limbValuation, hz, Nat.padicValNat_def] using hlimb
+      rw [he, Nat.padicValNat_def]
       constructor
       · intro hk
         exact ⟨by omega, (lowLimb_dvd_iff (hk.trans hval)).2
-          ((Nat.pow_dvd_iff_le_padicValNat (by decide) hz).2 hk)⟩
+          ((Nat.pow_dvd_iff_le_multiplicity (by decide) hz).2 hk)⟩
       · rintro ⟨_,hd⟩
         have hk : k ≤ 4 := by
           by_contra! hbad
           have h16 : (16:ℕ) ∣ mem a := (lowLimb_dvd_iff (k := 4) le_rfl).1
             ((Nat.pow_dvd_pow 2 (by omega : 4 ≤ k)).trans hd)
           exact (not_le_of_gt hhead) (Nat.le_of_dvd (Nat.pos_of_ne_zero hz) h16)
-        exact (Nat.pow_dvd_iff_le_padicValNat (by decide) hz).1
+        exact (Nat.pow_dvd_iff_le_multiplicity (by decide) hz).1
           ((lowLimb_dvd_iff hk).1 hd)
 
 /-- Return the scan accumulator after visiting the whole input block. -/

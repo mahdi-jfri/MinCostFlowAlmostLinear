@@ -139,7 +139,7 @@ private theorem del_kappa_le_pow (m : ℕ) :
       rfl
 
 private theorem del_two_pow_x_le (m : ℕ) : 2 ^ xOf m ≤ 16 * m + 16 := by
-  have h := Nat.pow_pred_clog_lt_self (b := 2) (x := 8 * m + 8) (by decide) (by omega)
+  have h := Nat.pow_pred_clog_lt_self (b := 2) (x := 8 * m + 8) (by omega)
   change 2 ^ (xOf m - 1) < 8 * m + 8 at h
   have hx := three_le_xOf m
   have he : xOf m = (xOf m - 1) + 1 := by omega

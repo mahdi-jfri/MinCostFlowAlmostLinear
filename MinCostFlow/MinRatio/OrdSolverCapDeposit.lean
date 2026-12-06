@@ -633,7 +633,7 @@ theorem algorithm2_loopWith_cap_le (cfg : Alg2Config) (C_fac Γ : ℕ) (κ : ℝ
     h _ ch branD passes lctOps le_rfl
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro ch branD passes lctOps hN
     dsimp only
     rw [Ordered.algorithm2_loopWith]

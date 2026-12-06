@@ -705,7 +705,7 @@ theorem gameIH_holds (params : GameParams) {W : ℕ → ℝ}
       (passesAt W params.hk initStr moves s) := by
   intro s
   induction s using Nat.strong_induction_on with
-  | h s ih =>
+  | ind s ih =>
     intro hs_len
     cases s with
     | zero =>
@@ -1045,7 +1045,7 @@ private lemma lemma_7_3_level_bound (d : ℕ) (M C : ℝ) (hM : 2 ≤ M) (hC0 : 
       s i ≤ M ^ (i.val + 1) + ∑ j ∈ Finset.Iic i, r j * M ^ (i.val + 1 - j.val) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro hn i hin
     have hM0 : 0 ≤ M := by linarith only [hM]
     have hsi := hstep i

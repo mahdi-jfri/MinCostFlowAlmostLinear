@@ -111,7 +111,7 @@ private theorem ceilDiv_eq_sub_div_add {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
 
 private theorem clog_le_self {b n : ℕ} (hb : 1 < b) : Nat.clog b n ≤ n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h1 : n ≤ 1
     · rw [Nat.clog_of_right_le_one h1]; omega
     · rw [Nat.clog_of_one_lt hb (by omega)]

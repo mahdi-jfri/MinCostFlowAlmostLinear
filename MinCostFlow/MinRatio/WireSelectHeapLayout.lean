@@ -226,7 +226,7 @@ theorem selectHeapOrder_root_best {mem : ℕ → ℕ} {loc : SelectHeapLoc} {h s
       loc.edgeBetter mem h (mem loc.arrPtr) (mem (loc.arrPtr + q)) = true := by
     intro q
     induction q using Nat.strong_induction_on with
-    | h q ih =>
+    | ind q ih =>
       intro hq0 hq
       let par := (q - 1) / 2
       have hpar_lt : par < q := by dsimp only [par]; omega

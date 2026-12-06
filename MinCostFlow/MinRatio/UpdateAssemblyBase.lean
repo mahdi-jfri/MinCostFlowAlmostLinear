@@ -567,7 +567,7 @@ theorem algorithm2_loopWith_some_spec (cfg : Alg2Config) (κ : ℝ) (extG : MGra
     h _ ch branD passes lctOps le_rfl
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro ch branD passes lctOps hN res
     dsimp only [res]
     rw [Chain.Ordered.algorithm2_loopWith]

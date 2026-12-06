@@ -515,7 +515,7 @@ theorem bitLen_eq_activeLimbs_mul_add {x L h : ℕ} (hx : x < 2 ^ (L * h))
 
 theorem bitsMSB_length (k : ℕ) : (bitsMSB k).length = bitLen k := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     cases k with
     | zero => simp [bitsMSB, bitLen]
     | succ k =>
@@ -547,7 +547,7 @@ theorem bitsMSB_length (k : ℕ) : (bitsMSB k).length = bitLen k := by
 
 theorem bitsMSB_mem {k b : ℕ} (hb : b ∈ bitsMSB k) : b = 0 ∨ b = 1 := by
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     cases k with
     | zero => simp [bitsMSB] at hb
     | succ k =>
@@ -563,7 +563,7 @@ theorem foldl_bitsMSB (k : ℕ) :
     simpa using h k 0
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro init
     cases k with
     | zero => simp [bitsMSB, bitLen]

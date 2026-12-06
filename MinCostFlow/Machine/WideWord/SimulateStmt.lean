@@ -32,7 +32,7 @@ theorem compileStmt_runs {w w' L h base : ℕ} {p Q : Program} {ω : ℕ → Boo
   have hMain : ∀ fuel, CompileStmtProp w w' L h base p Q ω fuel := by
     intro fuel
     induction fuel using Nat.strong_induction_on with
-    | h fuel ih =>
+    | ind fuel ih =>
       intro s depth ctrl framePtr retDst st gst o_G gst' c_G h_exec hs_rb hs_td hinv hheap
       have hArith := arithModule_hasAt_of_compile hComp
       have hTrie := trieModule_hasAt_of_compile hComp

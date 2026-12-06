@@ -288,7 +288,7 @@ lemma coreSpaceBase_rOf_le (M : ℕ) :
   have heL1 : 1 ≤ eL := one_le_ell M
   have h2_eL : 2 ^ eL ≤ 4 * M + 4 := by
     have hlt : 2 ^ (eL - 1) < 2 * M + 2 :=
-      Nat.pow_pred_clog_lt_self (b := 2) (x := 2 * M + 2) (by decide) (by omega)
+      Nat.pow_pred_clog_lt_self (b := 2) (x := 2 * M + 2) (by omega)
     have hmul : 2 ^ eL = 2 ^ (eL - 1) * 2 := by
       conv_lhs => rw [show eL = (eL - 1) + 1 by omega, Nat.pow_succ]
     omega

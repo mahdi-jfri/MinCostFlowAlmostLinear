@@ -181,7 +181,8 @@ theorem lconn_iff (h : T.Ok G) (hG : ∀ p < G.m, G.pu p < G.n ∧ G.pv p < G.n)
     exact top_eq_of_walk h hG hps hθ han hbn
   · intro he
     obtain ⟨ps, hps⟩ := walk_in_top h hG hθ han hbn he
-    refine ⟨ps, hps.mono (fun v hv => hs a ha v hv.1 hv.2) fun p hp => ?_⟩
+    have hsub : T.leaves G (T.top c.θ a) ⊆ ↑c.X := fun v hv => hs a ha v hv.1 hv.2
+    refine ⟨ps, hps.mono hsub fun p hp => ?_⟩
     have := (isTop_top h han hθ).2.1
     exact lt_of_le_of_lt hp this
 
@@ -197,7 +198,8 @@ theorem light_replace (h : T.Ok G) (hG : ∀ p < G.m, G.pu p < G.n ∧ G.pv p < 
     top_eq_of_walk h hG (V := ↑c.X) (ps := [p]) (.cons ha hl hj (.nil hb)) hθ han hbn
   obtain ⟨ps, hps⟩ := walk_in_top h hG hθ han hbn he
   have := (isTop_top h han hθ).2.1
-  refine ⟨ps, hps.mono (fun v hv => hs a ha v hv.1 hv.2) fun q hq => ?_⟩
+  have hsub : T.leaves G (T.top c.θ a) ⊆ ↑c.X := fun v hv => hs a ha v hv.1 hv.2
+  refine ⟨ps, hps.mono hsub fun q hq => ?_⟩
   exact ⟨lt_of_le_of_lt hq this, hq⟩
 
 end Cl
@@ -217,8 +219,9 @@ theorem Sat.carve (h : T.Ok G) (hG : ∀ p < G.m, G.pu p < G.n ∧ G.pv p < G.n)
     (IsTop.of_common h (by have := h.n_lt; omega) (isTop_top h han hθ) (isTop_top h han hθ).1 hu
       (isTop_top h han hθ).2.1).eq_top h hv hθ
   obtain ⟨ps, hps⟩ := walk_in_top h hG hθ han hv he
+  have hsub : T.leaves G (T.top c.θ a) ⊆ ↑Y := fun z hz => hs a haY z hz.1 hz.2
   have hw : G.IsWalk ↑Y (c.light G) a v ps :=
-    hps.mono (fun z hz => hs a haY z hz.1 hz.2) fun q hq =>
+    hps.mono hsub fun q hq =>
       lt_of_le_of_lt hq (isTop_top h han hθ).2.1
   exact Cl.carve_light_walk hc hY hw ha
 
@@ -235,8 +238,9 @@ theorem Sat.diff (h : T.Ok G) (hG : ∀ p < G.m, G.pu p < G.n ∧ G.pv p < G.n) 
     (IsTop.of_common h (by have := h.n_lt; omega) (isTop_top h han hθ) (isTop_top h han hθ).1 hu
       (isTop_top h han hθ).2.1).eq_top h hv hθ
   obtain ⟨ps, hps⟩ := walk_in_top h hG hθ han hv he
+  have hsub : T.leaves G (T.top c.θ a) ⊆ ↑Y := fun z hz => hs a haY z hz.1 hz.2
   have hw : G.IsWalk ↑Y (c.light G) v a ps.reverse :=
-    (hps.mono (fun z hz => hs a haY z hz.1 hz.2) fun q hq =>
+    (hps.mono hsub fun q hq =>
       lt_of_le_of_lt hq (isTop_top h han hθ).2.1).reverse
   exact Cl.carve_light_walk hc hY hw hvc
 

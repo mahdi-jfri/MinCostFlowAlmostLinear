@@ -874,7 +874,7 @@ theorem runs_preserves_above {w bound r : ℕ} {p : Program} {ω : ℕ → Bool}
     (hr : bound ≤ r) (hb : writesBelow bound s = true)
     (h : Runs w p ω s st o out c) : out.regs r = st.regs r := by
   induction c using Nat.strong_induction_on generalizing s st out o with
-  | h c ih =>
+  | ind c ih =>
     cases s with
     | nop => exact congrArg (fun s : State => s.regs r) (runs_nop_iff.mp h).2.1
     | ret e =>

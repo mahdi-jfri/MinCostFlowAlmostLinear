@@ -26,7 +26,7 @@ theorem pushPath_safeExec {w h spBase : ℕ} {p : Program} {ω : ℕ → Bool}
       exec w p ω fuel (pushPathBody (SplayProcs.atBase spBase)) st = some (o, st', c) →
       (∃ rv, o = .returned rv) ∧ SafeMem mem0 nb cap hp0 st'.mem := by
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro st st' o c x hx h0 h1 hs hex
       rcases splayBodies_procs_eq hp_prog with
         ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hpd, _, hpp, _⟩
@@ -388,7 +388,7 @@ private theorem splayLoop_safeExec {w h spBase : ℕ} {p : Program} {ω : ℕ �
       (∀ r, r ≠ 4 → r ≠ 5 → r ≠ 6 → r ≠ 7 → r ≠ 8 → r ≠ 9 → r ≠ 10 → r ≠ 11 → r ≠ 12 →
         st'.regs r = st.regs r) := by
   induction fuel using Nat.strong_induction_on with
-  | h fuel ih =>
+  | ind fuel ih =>
       intro st st' o c h0 h1 h3 h4 hs hex
       rcases splayBodies_procs_eq hp_prog with
         ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hrot, _⟩

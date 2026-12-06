@@ -58,7 +58,7 @@ lemma bstIdx_congr {A A' : ℕ → ℕ} :
       bstIdx above A lo len j = bstIdx above A' lo len j := by
   intro len
   induction len using Nat.strong_induction_on with
-  | h len ih =>
+  | ind len ih =>
     intro above lo j hA
     rw [bstIdx.eq_def above A lo len j, bstIdx.eq_def above A' lo len j]
     by_cases h0 : len = 0

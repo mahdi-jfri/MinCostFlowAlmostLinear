@@ -667,7 +667,7 @@ private lemma projPath_aux {G : Cited.Graph} (hV : G.IsValid) (del : List ℕ) (
           (e.1 = a ∧ e.2 = b) ∨ (e.2 = a ∧ e.1 = b)) := by
   intro nlen
   induction nlen using Nat.strong_induction_on with
-  | h nlen ih =>
+  | ind nlen ih =>
     intro P_s u hlen hu hnd hP
     cases P_s with
     | nil => simp [Cited.IsPathAlong] at hP

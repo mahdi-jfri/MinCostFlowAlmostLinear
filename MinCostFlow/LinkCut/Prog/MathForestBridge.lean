@@ -445,7 +445,7 @@ theorem LctMemRep.sameComp_of_rootAbove {w h L P b : ℕ} {F : MathForest} {x : 
       par (rootAbove par cap (v + 1)) = 0 ∧ F.SameComp v (rootAbove par cap (v + 1) - 1) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro v hv hm0
         by_cases hpz : par (v + 1) = 0
         · have hrb : rootAbove par cap (v + 1) = v + 1 := by

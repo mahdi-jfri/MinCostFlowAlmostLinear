@@ -2032,7 +2032,7 @@ theorem step_isPath_of_disjoint {G₀ : MGraph} {L q mMax : ℕ} {P : SparsifyPa
               (piLe (runState (L := L) G₀ q sparsify us n) i.1 e)).Nodup := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn hDisj_n i hi_ch e heGn
       cases n with
       | zero =>

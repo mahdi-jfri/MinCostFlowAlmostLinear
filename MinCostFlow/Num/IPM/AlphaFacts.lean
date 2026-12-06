@@ -42,7 +42,7 @@ than a factor of two. -/
 theorem pow_alphaExponent_lt {m U : ℕ} (hs : 1<alphaScale m U) :
     2^(alphaExponent m U)<2*alphaScale m U := by
   have hk : 0<alphaExponent m U := Nat.clog_pos (by decide) hs
-  have hp := Nat.pow_pred_clog_lt_self (by decide : 1<2) hs
+  have hp := Nat.pow_pred_clog_lt_self 2 hs
   change 2^(alphaExponent m U-1)<alphaScale m U at hp
   have he : alphaExponent m U=alphaExponent m U-1+1 := by omega
   rw [he,pow_succ]

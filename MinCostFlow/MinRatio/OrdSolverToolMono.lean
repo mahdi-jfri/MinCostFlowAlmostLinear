@@ -348,7 +348,7 @@ theorem algorithm2_loopWith_mono {cfg : Alg2Config} (hM : ToolCostMono cfg.T)
     h _ ch branD passes lctOps le_rfl
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro ch branD passes lctOps hN
     dsimp only
     rw [Ordered.algorithm2_loopWith]
@@ -388,7 +388,7 @@ theorem algorithm2_loopWith_totalTreeUpdates_mono (cfg : Alg2Config) (κ : ℝ)
     h _ ch branD passes lctOps le_rfl
   intro N
   induction N using Nat.strong_induction_on with
-  | h N ih =>
+  | ind N ih =>
     intro ch branD passes lctOps hN
     rw [Ordered.algorithm2_loopWith]
     dsimp only

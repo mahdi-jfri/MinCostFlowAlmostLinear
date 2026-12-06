@@ -108,7 +108,7 @@ private theorem delLoop_budget {w : ℕ} {p : Program} {e : Expr} {body : Stmt}
     ∀ k, Triple w p (Inv k) (.loop e body) (normalPost Q) (fun _ => k) := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro s ω hI
     by_cases hv : v s = 0
     · obtain ⟨hQ, hcost⟩ := he k s hI hv

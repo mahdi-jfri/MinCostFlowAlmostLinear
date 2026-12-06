@@ -89,7 +89,7 @@ private lemma clog_add_two_le_four_log (n : ℕ) :
     (Nat.clog 2 (n + 2) : ℝ) ≤ 4 * Real.log ((n : ℝ) + 2) := by
   have hcl : 1 ≤ Nat.clog 2 (n + 2) := Nat.clog_pos Nat.one_lt_two (by omega)
   have hpow : (2 : ℝ) ^ (Nat.clog 2 (n + 2) - 1) ≤ (n : ℝ) + 2 := by
-    have h := (Nat.pow_pred_clog_lt_self Nat.one_lt_two (by omega : 1 < n + 2)).le
+    have h := (Nat.pow_pred_clog_lt_self 2 (by omega : 1 < n + 2)).le
     exact_mod_cast h
   have hlog := Real.log_le_log (by positivity : (0 : ℝ) < (2 : ℝ) ^ (Nat.clog 2 (n + 2) - 1)) hpow
   rw [Real.log_pow, Nat.cast_sub hcl, Nat.cast_one] at hlog

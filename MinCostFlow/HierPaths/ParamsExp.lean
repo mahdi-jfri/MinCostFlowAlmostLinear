@@ -120,7 +120,7 @@ lemma two_pow_bigX_le (M : ℕ) : 2 ^ bigX M ≤ 16 * (M + 1) := by
   have hX := one_le_bigX M
   unfold bigX at hX ⊢
   obtain ⟨k, hk⟩ : ∃ k, Nat.clog 2 (8 * M + 8) = k + 1 := ⟨_, (Nat.succ_pred_eq_of_pos (by omega)).symm⟩
-  have h := Nat.pow_pred_clog_lt_self (b := 2) (x := 8 * M + 8) (by decide) (by omega)
+  have h := Nat.pow_pred_clog_lt_self (b := 2) (x := 8 * M + 8) (by omega)
   rw [hk, Nat.pred_succ] at h
   rw [hk, pow_succ]
   omega

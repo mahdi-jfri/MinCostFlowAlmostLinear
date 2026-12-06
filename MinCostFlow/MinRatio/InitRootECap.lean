@@ -88,7 +88,7 @@ private theorem clog_half_loop_runs {w : ℕ} {p : Program} {ω : ℕ → Bool}
         cost ≤ 22 * Nat.clog 2 x + 4 := by
   intro x
   induction x using Nat.strong_induction_on with
-  | h x ih =>
+  | ind x ih =>
     intro c st h10 h12 hxW hcW
     by_cases hle : x ≤ 1
     · have hcl0 : Nat.clog 2 x = 0 := Nat.clog_of_right_le_one hle 2

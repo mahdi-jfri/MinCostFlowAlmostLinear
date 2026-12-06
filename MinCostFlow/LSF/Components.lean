@@ -351,7 +351,7 @@ lemma isForest_of_connected_card {G : MGraph} {V : Finset ℕ}
         (∀ P, H.IsCycle P → T.E.card < H.E.card) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro H hm hHv hHV hHc
       by_cases hcyc : ∃ P, H.IsCycle P
       · obtain ⟨P, hP⟩ := hcyc

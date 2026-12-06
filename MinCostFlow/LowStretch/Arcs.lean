@@ -43,7 +43,7 @@ theorem rc_le (θ x : ℕ) : rc θ x ≤ max θ (4 * x) := by
   · exact Nat.zero_le _
   · refine max_le_max le_rfl ?_
     have h2 : 1 < 2 * x := by omega
-    have hlt := Nat.pow_pred_clog_lt_self (b := 2) Nat.one_lt_two h2
+    have hlt := Nat.pow_pred_clog_lt_self (b := 2) h2
     have hpos : 0 < Nat.clog 2 (2 * x) := Nat.clog_pos Nat.one_lt_two h2
     have : 2 ^ Nat.clog 2 (2 * x) = 2 * 2 ^ (Nat.clog 2 (2 * x)).pred := by
       rw [← pow_succ']; congr 1; exact (Nat.succ_pred_eq_of_pos hpos).symm

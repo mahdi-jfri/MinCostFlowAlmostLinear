@@ -160,7 +160,7 @@ private lemma narrow_padded_clog_le (m : ℕ) :
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hk : 0 < k := Nat.clog_pos (by decide) (by omega)
   have he : k.pred + 1 = k := Nat.succ_pred_eq_of_pos hk
-  have h := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) (by omega : 1 < m + 2)
+  have h := Nat.pow_pred_clog_lt_self 2 (by omega : 1 < m + 2)
   have hcast : (2 : ℝ) ^ k.pred < x := by
     dsimp only [k, x]
     exact_mod_cast h

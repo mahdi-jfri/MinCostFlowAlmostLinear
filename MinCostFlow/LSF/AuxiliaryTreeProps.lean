@@ -68,7 +68,7 @@ private lemma bst_ancestors_in_list {T : MGraph} {r : ℕ} (hT : IsRootedTree T 
           IsAncestor (hldAuxTree T r) r z w → z ∈ L) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro above L hn hnd hne hsub hstep w hw
     have hTH := hldAuxTree_isRootedTree hT
     have hpos : 0 < L.length := List.length_pos_of_mem hw
@@ -194,7 +194,7 @@ private lemma bst_lca_in_list_depth_between {T : MGraph} {r : ℕ} (hT : IsRoote
           depth T r z ≤ max (depth T r x) (depth T r y) := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro above L hn hnd hpw hsub hstep x hx y hy
     have hTH := hldAuxTree_isRootedTree hT
     have hpos : 0 < L.length := List.length_pos_of_mem hx
@@ -374,7 +374,7 @@ lemma light_transition_isAncestor_TH {T : MGraph} {r : ℕ} (hT : IsRootedTree T
       IsAncestor (hldAuxTree T r) r x u := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro u C x hk huV hC hxC hxu hxmax
     have hTH := hldAuxTree_isRootedTree hT
     by_cases huC : u ∈ C
@@ -452,7 +452,7 @@ lemma isAncestor_TH_chainTop_implies_T {T : MGraph} {r a : ℕ} (hT : IsRootedTr
       IsAncestor (hldAuxTree T r) r a u → IsAncestor T r a u := by
   intro k
   induction k using Nat.strong_induction_on with
-  | h k ih =>
+  | ind k ih =>
     intro u hk huV hanc
     have hTH := hldAuxTree_isRootedTree hT
     by_cases hua : u = a

@@ -36,7 +36,7 @@ lemma clog_mul_log_two_le (M₀ : ℕ) :
   rcases Nat.eq_zero_or_pos M₀ with h0 | hpos
   · subst h0; simp [hlog2.le]
   have hlt : ((2 ^ (Nat.clog 2 (M₀ + 1)).pred : ℕ) : ℝ) < ((M₀ + 1 : ℕ) : ℝ) :=
-    by exact_mod_cast Nat.pow_pred_clog_lt_self (by norm_num) (by omega)
+    by exact_mod_cast Nat.pow_pred_clog_lt_self 2 (by omega)
   push_cast at hlt
   have hlog := Real.log_lt_log (by positivity) hlt
   rw [Real.log_pow] at hlog

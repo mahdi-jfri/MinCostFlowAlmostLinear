@@ -458,7 +458,7 @@ theorem cancelRouteEdgesLoop_runs {w cancelEdges findOpp edgesBase descBase maxL
         c ≤ rem * (50 * maxLen + 150) + 20 := by
   intro rem
   induction rem using Nat.strong_induction_on with
-  | h rem ih =>
+  | ind rem ih =>
     intro i pos mem edges hLenLe hiLe hrem hDescLen hEd hEdW hClean
     have hdb3W : descBase + 3 < 2 ^ w := by omega
     have hlenW : edges.length < 2 ^ w := by omega

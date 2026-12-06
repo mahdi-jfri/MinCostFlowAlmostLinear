@@ -204,7 +204,7 @@ theorem LctMemRep.pathTree_isStepWalk {w h L P b : ℕ} {F : MathForest} {x : Lc
           if p.1 ∈ seq.drop idx then some p.2.eid else none)) := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro idx k a hidx_lt hlen ha hseq_idx hk_len
         by_cases hm0 : m = 0
         · have hget_last : seq[idx] = v + 1 := hlast_elem idx hidx_lt (by omega)

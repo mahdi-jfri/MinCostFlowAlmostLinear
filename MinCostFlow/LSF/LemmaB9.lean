@@ -188,7 +188,7 @@ lemma upClosure_root_mem_ancestors {T : MGraph} {r : ℕ} (hT : IsRootedTree T r
       IsAncestor (hldAuxTree T r) r (RF.root w) w := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro w hdw hwV
       by_cases hwR : w ∈ R'
       · have hroot : RF.root w = w :=

@@ -508,7 +508,7 @@ lemma isHeapRange_max (xs : List ℕ) {hi : ℕ} (hh : IsHeapRange xs 0 hi) :
     ∀ i < hi, xs.getD i 0 ≤ xs.getD 0 0 := by
   intro i
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     intro hi_lt
     rcases i with _ | i'
     · exact le_rfl
